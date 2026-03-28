@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/calculator", label: "비교 비용 계산기" },
-  { href: "/confessions", label: "익명 고백" },
-  { href: "/challenge", label: "21일 챌린지" },
+  { href: "/checkin", label: "체크인" },
+  { href: "/simulation", label: "고립 체험" },
   { href: "/dashboard", label: "대시보드" },
+  { href: "/neighbors", label: "이웃" },
+  { href: "/community", label: "커뮤니티" },
 ];
 
 export default function Header() {
@@ -23,9 +24,9 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-xl gradient-card flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-              <span className="text-white text-lg font-bold">N</span>
+              <span className="text-white text-lg">🤝</span>
             </div>
-            <span className="text-xl font-bold gradient-text">나답게</span>
+            <span className="text-xl font-bold gradient-text">안부</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -46,10 +47,10 @@ export default function Header() {
 
           <div className="hidden md:flex items-center">
             <Link
-              href="/calculator"
+              href="/checkin"
               className="px-4 py-2 text-sm font-semibold text-white rounded-lg gradient-card hover:opacity-90 transition-opacity shadow-md"
             >
-              무료 진단하기
+              오늘의 안부
             </Link>
           </div>
 
@@ -78,11 +79,11 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/calculator"
+              href="/checkin"
               onClick={() => setMenuOpen(false)}
               className="block mt-2 mx-3 px-4 py-2.5 text-sm font-semibold text-white text-center rounded-lg gradient-card"
             >
-              무료 진단하기
+              오늘의 안부
             </Link>
           </div>
         )}
